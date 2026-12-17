@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.data.title.localeCompare(b.data.title));
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Blog | AEO API" description="Developer guides to AI search APIs and AI answer tracking: Claude, Gemini, ChatGPT, Perplexity, Grok, Brave and Google AI Overviews, with API examples.">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Build with AEO API</h1>
+      <p>Guides for developers who track what AI search engines say about a brand. Every example uses real endpoints from the AEO API docs.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/posts/${p.id}/`}>
+            <time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time>
+            <div>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
