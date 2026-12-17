@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props {
   title: string;
@@ -32,6 +33,7 @@ const year = new Date().getFullYear();
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="AEO API" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@aeoapi" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -53,7 +55,8 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap">
         <span>© {year} AEO API</span>
-        <a href="/rss.xml">RSS</a>
+        <span><a href="/rss.xml">RSS</a></span>
+        <SocialLinks />
       </div>
     </footer>
   </body>

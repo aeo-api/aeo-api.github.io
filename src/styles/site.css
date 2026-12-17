@@ -90,3 +90,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing:
 .site-footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
 .site-footer a:first-child { margin-left: 0; }
 
+.social { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+.social a { color: var(--muted); display: inline-flex; margin: 0; }
+.social a:hover { color: var(--foreground); }
+.social svg { width: 22px; height: 22px; }
